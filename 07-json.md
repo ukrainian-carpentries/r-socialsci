@@ -1,5 +1,5 @@
 ---
-title: Обробка даних JSON (необов'язково)
+title: Processing JSON data (Optional)
 teaching: 30
 exercises: 15
 source: Rmd
@@ -9,33 +9,35 @@ source: Rmd
 
 :::: instructor
 
-- Цей урок необов’язковий і призначений для ознайомлення з даними у форматі JSON, зокрема з тим, як зчитувати JSON у R та конвертувати ці дані у датафрейм або масив.
-- Зауважте, що урок був створений спільнотою і досі знаходиться у процесі доопрацювання. Тому він може покращитися завдяки відгукам викладачів та/або учасників семінару.
+- This is an optional lessons intended to introduce learners to JSON data, as well as how to
+  read JSON data into R and how to convert the data into a data frame or array.
+- Note that his lesson was community-contributed and remains a work in progress. As such, it could
+  benefit from feedback from instructors and/or workshop participants.
 
 ::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Опис формату даних JSON
-- Розуміння, де JSON зазвичай використовується
-- Оцініть деякі переваги використання JSON перед табличними даними
-- Оцініть деякі недоліки обробки документів JSON
-- Використовуйте пакет JSONLite для читання файлу JSON
-- Відображення форматованого JSON як датафрейм
-- Вибір та відображення вкладених полів датафрейму з документа JSON
-- Запис табличних даних з вибраних елементів з документа JSON у файл csv
+- Describe the JSON data format
+- Understand where JSON is typically used
+- Appreciate some advantages of using JSON over tabular data
+- Appreciate some disadvantages of processing JSON documents
+- Use the jsonLite package to read a JSON file
+- Display formatted JSON as dataframe
+- Select and display nested dataframe fields from a JSON document
+- Write tabular data from selected elements from a JSON document to a csv file
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- Що таке формат JSON?
-- Як я можу перетворити JSON в датафрейм в R?
-- Як я можу перетворити масив записів JSON у таблицю?
+- What is JSON format?
+- How can I convert JSON to an R dataframe?
+- How can I convert an array of JSON record into a table?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Формат даних JSON
+## The JSON data format
 
 The JSON data format was designed as a way of allowing different machines or processes within machines to communicate with each other by sending messages constructed in a well defined format. JSON is now the preferred data format used by APIs (Application Programming Interfaces).
 
@@ -47,7 +49,7 @@ The JSON file we are going to use is the [SAFI.json](data/SAFI.json) file. This 
 
 Because detailed surveys are by nature nested structures making it possible to record different levels of detail or selectively ask a set of specific questions based on the answer given to a previous question, the structure of the answers for the survey can not only be complex and convoluted, it could easily be different from one survey respondent's set of answers to another.
 
-### Переваги JSON
+### Advantages of JSON
 
 - Very popular data format for APIs (e.g. results from an Internet search)
 - Human readable
@@ -55,7 +57,7 @@ Because detailed surveys are by nature nested structures making it possible to r
 - Documents do not all have to have the same structure within the same file
 - Document structures can be complex and nested
 
-### Недоліки JSON
+### Disadvantages of JSON
 
 - It is more verbose than the equivalent data in csv format
 - Can be more difficult to process and display than csv formatted data
@@ -195,7 +197,7 @@ $ F08_emply_lab                  <chr> "no", "yes", "no", "no", "no", "no", "n�
 $ `_members_count`               <chr> "3", "7", "10", "7", "7", "3", "6", "12…
 ```
 
-Looking good, but you might notice that actually we have a variable, _F\_liv_ that is a list of dataframes! It is very important to know what you are expecting from your data to be able to look for things like this. For example, if you are getting your JSON from an API, have a look at the API documentation, so you know what to look for.
+Looking good, but you might notice that actually we have a variable, *F\_liv* that is a list of dataframes! It is very important to know what you are expecting from your data to be able to look for things like this. For example, if you are getting your JSON from an API, have a look at the API documentation, so you know what to look for.
 
 Often when we have a very large number of columns, it can become difficult to determine all the variables which may require some special attention, like lists. Fortunately, we can use special verbs like `where` to quickly select all the list columns.
 
@@ -225,7 +227,7 @@ $ G03_no_food_mitigation <list> <"na", "rely_less_food", "reduce_meals", "day_�
 $ E_no_group             <list> [<data.frame[2 x 6]>], [<data.frame[0 x 0]>], …
 ```
 
-So what can we do about _F\_liv_, the column of dataframes? Well first things first, we can access each one. For  example to access the dataframe in the first row, we can use the  bracket (`[`) subsetting. Here we use single bracket, but you could also use double bracket (`[[`). The `[[` form allows only a single element to be selected using integer or character indices, whereas `[` allows indexing by vectors.
+So what can we do about *F\_liv*, the column of dataframes? Well first things first, we can access each one. For  example to access the dataframe in the first row, we can use the  bracket (`[`) subsetting. Here we use single bracket, but you could also use double bracket (`[[`). The `[[` form allows only a single element to be selected using integer or character indices, whereas `[` allows indexing by vectors.
 
 
 ``` r
@@ -238,7 +240,7 @@ json_data$F_liv[1]
 1            1    poultry
 ```
 
-We can also choose to view the nested dataframes at all the rows of our main dataframe where a particular condition is met (for example where the value for the variable _C06\_rooms_ is equal to 4):
+We can also choose to view the nested dataframes at all the rows of our main dataframe where a particular condition is met (for example where the value for the variable *C06\_rooms* is equal to 4):
 
 
 ``` r
@@ -324,7 +326,7 @@ write_csv(flattened_json_data, "data_output/json_data_with_flattened_list_column
 
 Note: this means that when you read this csv back into R, the column of the nested dataframes will now be read in as a character vector. Converting it back to list to extract elements might be complicated, so it is probably better to keep storing these data in a JSON format if you will have to do this.
 
-You can also write out the individual nested dataframes to a csv. Наприклад:
+You can also write out the individual nested dataframes to a csv. For example:
 
 
 ``` r
