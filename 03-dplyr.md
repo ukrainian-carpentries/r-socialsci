@@ -1,55 +1,53 @@
 ---
-title: Data Wrangling with dplyr
+title: Маніпулювання даними за допомогою пакету dplyr
 teaching: 25
 exercises: 15
 source: Rmd
 ---
 
 
+
 :::: instructor
 
-- This lesson works better if you have graphics demonstrating dplyr commands.
-  You can modify [this Google Slides deck](https://docs.google.com/presentation/d/1A9abypFdFp8urAe9z7GCMjFr4aPeIb8mZAtJA2F7H0w/edit#slide=id.g652714585f_0_114) and use it for your workshop.
-- For this lesson make sure that learners are comfortable using pipes.
-- There is also sometimes some confusion on what the arguments of `group_by`
-  should be, and when to use `filter()` and `select()`.
+- Цей урок буде зрозумілішим, якщо використовувати графіки, які наочно демонструють роботу команд dplyr.
+  Ви можете змінити [цю презентацію Google Slides](https://docs.google.com/presentation/d/1A9abypFdFp8urAe9z7GCMjFr4aPeIb8mZAtJA2F7H0w/edit#slide=id.g652714585f_0_114) та використати для свого семінару.
+- Для цього уроку переконайтеся, що учні впевнено користуються оператором pipe (%>%).
+- Також іноді виникає деяка плутанина щодо того, якими мають бути аргументи `group_by`
+  , а також коли використовувати `filter ()` та `select ()`.
 
 ::::::::::::
 
-
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Describe the purpose of an R package and the **`dplyr`** package.
-- Select certain columns in a dataframe with the **`dplyr`** function `select`.
-- Select certain rows in a dataframe according to filtering conditions with the **`dplyr`** function `filter`.
-- Link the output of one **`dplyr`** function to the input of another function with the 'pipe' operator `%>%`.
-- Add new columns to a dataframe that are functions of existing columns with `mutate`.
-- Use the split-apply-combine concept for data analysis.
-- Use `summarize`, `group_by`, and `count` to split a dataframe into groups of observations, apply a summary statistics for each group, and then combine the results.
+- Опишіть призначення пакета R та пакету **`dplyr`**.
+- Виділіть певні стовпці в датасеті за допомогою функції **`dplyr`** `select`.
+- Виберіть певні рядки в датасеті відповідно до умов фільтрації за допомогою функції **`dplyr`** `filter`.
+- З'єднайте результат однієї з **`dplyr`** функції з введенням іншої функції з оператором 'pipe' %>`%`.
+- Додайте нові стовпці дата сету які є функціями наявних стовпців з `mutate`.
+- Використовуйте концепцію розділення-застосування-комбінування для аналізу даних.
+- Використовуйте `summarize`, `group_by` та `count`, щоб розділити набір даних на групи спостережень, застосувати зведену статистику для кожної групи, а потім об'єднати результати.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- How can I select specific rows and/or columns from a dataframe?
-- How can I combine multiple commands into a single command?
-- How can I create new columns or remove existing columns from a dataframe?
+- Як вибрати певні рядки та/або стовпці з датафрейму?
+- Як об'єднати кілька команд в одну команду?
+- Як створювати нові стовпці або видаляти наявні стовпці з датафрейму?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-**`dplyr`** is a package for making tabular data wrangling easier by using a
-limited set of functions that can be combined to extract and summarize insights
-from your data.
+**`dplyr`**  — це пакет, який спрощує роботу з табличними даними, використовуючи обмежений набір функцій, що можна поєднувати для отримання та узагальнення інформації з ваших даних.
 
-Like **`readr`**, **`dplyr`** is a part of the tidyverse. These packages were loaded
-in R's memory when we called `library(tidyverse)` earlier.
+Як і **`readr`**, **`dplyr`** є частиною набору пакетів tidyverse. Ці пакети були завантажені
+в пам'ять R, коли ми раніше викликали `library (tidyverse)`.
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Note
+## Примітка
 
 The packages in the tidyverse, namely **`dplyr`**, **`tidyr`** and **`ggplot2`**
-accept both the British (e.g. *summarise*) and American (e.g. *summarize*) spelling
+accept both the British (e.g. _summarise_) and American (e.g. _summarize_) spelling
 variants of different function and option names. For this lesson, we utilize
 the American spellings of different functions; however, feel free to use
 the regional variant for where you are teaching.
@@ -78,7 +76,7 @@ To learn more about **`dplyr`** after the workshop, you may want to check out th
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Note
+## Примітка
 
 There are alternatives to the `tidyverse` packages for data wrangling, including
 the package [`data.table`](https://rdatatable.gitlab.io/data.table/). See this
@@ -88,7 +86,7 @@ for example to get a sense of the differences between using `base`, `tidyverse`,
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Learning **`dplyr`**
+## Вивчення **`dplyr`**
 
 To make sure everyone will use the same dataset for this lesson, we'll read
 again the SAFI dataset that we downloaded earlier.
@@ -108,7 +106,7 @@ interviews
 # view(interviews)
 ```
 
-We're going to learn some of the most common **`dplyr`** functions:
+Ми вивчимо деякі з найпоширеніших функцій **`dplyr`**:
 
 - `select()`: subset columns
 - `filter()`: subset rows on conditions
@@ -168,7 +166,7 @@ filter(interviews, village == "Chirodzo")
 ```
 
 You may also have noticed that the output from these call doesn't run off the
-screen anymore. It's one of the advantages of `tbl_df` (also called tibble), 
+screen anymore. It's one of the advantages of `tbl_df` (also called tibble),
 the central data class in the tidyverse, compared to normal dataframes in R.
 
 We can also specify multiple conditions within the `filter()` function. We can
@@ -236,7 +234,7 @@ filter(interviews, village == "Chirodzo" &
 #   instanceID <chr>
 ```
 
-In an "or" statement, observations must meet *at least one* of the specified conditions.
+In an "or" statement, observations must meet _at least one_ of the specified conditions.
 To form "or" statements we use the logical operator for "or," which is the vertical bar (|):
 
 
@@ -296,13 +294,12 @@ This is handy, but can be difficult to read if too many functions are nested, as
 R evaluates the expression from the inside out (in this case, filtering, then
 selecting).
 
-The last option, *pipes*, are a recent addition to R. Pipes let you take the
+The last option, _pipes_, are a recent addition to R. Pipes let you take the
 output of one function and send it directly to the next, which is useful when
 you need to do many things to the same dataset. There are two Pipes in R: 1) `%>%` (called magrittr pipe; made available via the **`magrittr`** package, installed automatically with
 **`dplyr`**) or 2) `|>` (called native R pipe and it comes preinstalled with R v4.1.0 onwards). Both the pipes are, by and large, function similarly with a few differences (For more information, check: https://www.tidyverse.org/blog/2023/04/base-vs-magrittr-pipe/). The choice of which pipe to be used can be changed in the Global settings in R studio and once that is done, you can type the pipe with:
 
-- <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> if you have a PC or <kbd>Cmd</kbd> +
-  <kbd>Shift</kbd> + <kbd>M</kbd> if you have a Mac.
+- <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> if you have a PC or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> if you have a Mac.
 
 
 ``` r
@@ -343,8 +340,8 @@ on its right, we don't need to explicitly include the dataframe as an argument
 to the `filter()` and `select()` functions any more.
 
 Some may find it helpful to read the pipe like the word "then". For instance,
-in the above example, we take the dataframe `interviews`, *then* we `filter`
-for rows with `village == "Chirodzo"`, *then* we `select` columns `village:respondent_wall_type`.
+in the above example, we take the dataframe `interviews`, _then_ we `filter`
+for rows with `village == "Chirodzo"`, _then_ we `select` columns `village:respondent_wall_type`.
 The **`dplyr`** functions by themselves are somewhat simple,
 but by combining them into linear workflows with the pipe, we can accomplish
 more complex data wrangling operations.
@@ -383,7 +380,7 @@ expression.
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise
+## Завдання
 
 Using pipes, subset the `interviews` data to include interviews
 where respondents were members of an irrigation association
@@ -392,7 +389,7 @@ where respondents were members of an irrigation association
 
 :::::::::::::::  solution
 
-## Solution
+## Відповідь
 
 
 ``` r
@@ -500,7 +497,7 @@ not** missing.
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise
+## Завдання
 
 Create a new dataframe from the `interviews` data that meets the following
 criteria: contains only the `village` column and a new column called
@@ -530,7 +527,7 @@ interviews_total_meals <- interviews %>%
 
 ## Split-apply-combine data analysis and the summarize() function
 
-Many data analysis tasks can be approached using the *split-apply-combine*
+Many data analysis tasks can be approached using the _split-apply-combine_
 paradigm: split the data into groups, apply some analysis to each group, and
 then combine the results. **`dplyr`** makes this very easy through the use of
 the `group_by()` function.
@@ -593,7 +590,7 @@ interviews %>%
 9 Ruaca    <NA>                 6.22
 ```
 
-Note that the output is a grouped tibble of nine rows by three columns 
+Note that the output is a grouped tibble of nine rows by three columns
 which is indicated by the by two first lines with the `#`.
 To obtain an ungrouped tibble, use the
 `ungroup` function:
@@ -630,7 +627,7 @@ interviews %>%
 9 Ruaca    <NA>                 6.22
 ```
 
-Notice that the second line with the `#` that previously indicated the grouping has 
+Notice that the second line with the `#` that previously indicated the grouping has
 disappeared and we now only have a 9x3-tibble without grouping.
 When grouping both by `village` and `membr_assoc`, we see rows in our table for
 respondents who did not specify whether they were a member of an irrigation
@@ -815,7 +812,7 @@ interviews %>%
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise
+## Завдання
 
 How many households in the survey have an average of
 two meals per day? Three meals per day? Are there any other numbers
@@ -823,7 +820,7 @@ of meals represented?
 
 :::::::::::::::  solution
 
-## Solution
+## Відповідь
 
 
 ``` r
@@ -847,7 +844,7 @@ observations (hint: see `?n`).
 
 :::::::::::::::  solution
 
-## Solution
+## Відповідь
 
 
 ``` r
@@ -876,7 +873,7 @@ What was the largest household interviewed in each month?
 
 :::::::::::::::  solution
 
-## Solution
+## Відповідь
 
 
 ``` r

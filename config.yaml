@@ -1,0 +1,23 @@
+carpentry: dc
+title: R для соціологів
+created: '2017-05-25'
+keywords: software, data, lesson, The Carpentries
+life_cycle: stable
+license: CC-BY 4.0
+source: https://github.com/ukrainian-carpentries/r-socialsci/
+branch: main
+contact: team@carpentries.org
+episodes:
+- 00-intro.Rmd
+- 01-intro-to-r.Rmd
+- 02-starting-with-data.Rmd
+- 03-dplyr.Rmd
+- 04-tidyr.Rmd
+- 05-ggplot2.Rmd
+- 06-rmarkdown.Rmd
+- 07-json.Rmd
+learners: reference.md
+instructors: instructor-notes.md
+profiles: ~
+url: https://ukrainian-carpentries.github.io/r-socialsci
+lang: uk
